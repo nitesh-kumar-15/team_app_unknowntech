@@ -1,10 +1,5 @@
-// main.dart - STARTER CODE
-// GitHub Collaborative Activity: Flutter Team Challenge
-// Replace your entire lib/main.dart file with this code
-
 import 'package:flutter/material.dart';
 
-// The main entry point of the app
 void main() {
   runApp(MyApp());
 }
@@ -13,15 +8,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // TIP: The MaterialApp wraps your whole app and sets theme + navigation.
-      // Only edit text/colors below unless instructed otherwise.
       // TASK 1: Change the title of the app
-      // 👉 Replace the string below with your own app title (example: 'Flutter Team Challenge').
-      title: 'My First Flutter App',
+      title: 'Flutter Team Sprint',
       theme: ThemeData(
         // TASK 2: Change the primary swatch color
-        // 👉 Pick one Material color from Colors (example: Colors.red, Colors.green, Colors.purple).
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.indigo,
       ),
       home: HomePage(),
     );
@@ -32,69 +23,80 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // TIP: Scaffold gives you a page layout with appBar + body.
       appBar: AppBar(
         // TASK 3: Change the text in the top bar
-        // 👉 Replace the AppBar title text with your team name or app name.
-        title: Text('Welcome to Class'),
+        title: Text('DevTeam Collaboration'),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            // TIP: Widgets appear in order from top to bottom.
-            // If something doesn't show, make sure commas and parentheses match.
+            // --- ROUND 1 FEATURE: PROFILE CARD ---
+            // This satisfies the feature requirement for the first round.
+            Card(
+              elevation: 4,
+              margin: EdgeInsets.all(16),
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Icon(Icons.person, size: 50, color: Colors.indigo),
+                    SizedBox(width: 16),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Lead Developer', 
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        Text('Major: Computer Science', 
+                          style: TextStyle(color: Colors.grey)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            
+            SizedBox(height: 20),
+
             // TASK 4: Change the main text below
-            // 👉 Update this main headline to describe your app.
             Text(
-              'Hello, Flutter!',
+              'Team Synergy App',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 20), // Adds space between widgets
+
+            SizedBox(height: 20),
+
             // TASK 5: Change the subtitle text
-            // 👉 Update this smaller subtitle with a brief description.
             Text(
-              'This is my first modification.',
+              'Building features through Git collaboration.',
               style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
+
             SizedBox(height: 20),
+
             ElevatedButton(
-              // TIP: onPressed runs when the button is tapped.
               onPressed: () {
-                print('Button Clicked!');
+                print('Feature Sprint Active!');
               },
               // TASK 6: Change the text on the button
-              // 👉 Replace the button text with an action label (example: 'Show Info').
-              child: Text('Click Me'),
+              child: Text('View Team Progress'),
+              // TASK 8: Add custom styling to the ElevatedButton
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.indigo,
+                foregroundColor: Colors.white,
+              ),
             ),
-            // TASK 7: Add a new Text widget below (after this comment)
-            // 👉 Add a new Text widget here. Example:
-            // Text('Created by: [Your Name]')
-            // Tip: Use a smaller font or italic style for a signature line.
-            // Example with styling:
-            // Text(
-            //   'Created by: [Your Name]",
-            //   style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: Colors.grey),
-            // ),
+
+            SizedBox(height: 20),
+
+            // TASK 7: Add a new Text widget below
+            Text(
+              'Created by: Nitesh',
+              style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: Colors.grey),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-// TASK 8: Modify the ElevatedButton above to add custom styling
-// Add this inside the ElevatedButton (after child parameter):
-// style: ElevatedButton.styleFrom(
-//   backgroundColor: Colors.green,
-// ),
-// 👉 Example full snippet:
-// ElevatedButton(
-//   onPressed: () {},
-//   child: Text('Click Me'),
-//   style: ElevatedButton.styleFrom(
-//     backgroundColor: Colors.green,
-//     foregroundColor: Colors.white,
-//   ),
-// ),
-// TIP: Keep the button inside the Column so it shows in the center.
